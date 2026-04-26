@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Everything</title>
+    <style>
+        :root {
+            --gold: #ffb703;
+            --warm-orange: #fb8500;
+            --bg-cream: #fefae0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fefae0 0%, #faedcd 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 50px 5px 50px 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            max-width: 450px;
+            width: 85%;
+            border: 2px solid var(--gold);
+            position: relative;
+            z-index: 10;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            overflow: hidden;
+            border: 4px solid var(--gold);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h2 { color: var(--warm-orange); font-style: italic; }
+
+        .poetry-container {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #582f0e;
+            margin: 2rem 0;
+            font-weight: 500;
+        }
+
+        .play-btn {
+            background: var(--warm-orange);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(251, 133, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(251, 133, 0, 0.5);
+        }
+
+        /* Sparkle Animation */
+        .sparkle {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: fly 5s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="photo-frame">
+            <img src="angel.JPG" alt="My Beautiful Love">
+        </div>
+        
+        <h2>Nungshibi... ✨</h2>
+        
+        <div class="poetry-container">
+            নুংশিবি, খল্লুনু নাংগী থমোইনা,<br>
+            এইনা লৈরি নাংগী নাকান্দদা,<br>
+            নাংগী মঙালনা লম্বী তাক্কনি,<br>
+            নোইলাইংগুম থিনা নুংশিনা হিংমিনসি।
+        </div>
+
+        <button class="play-btn" onclick="playMusic()">🎵 Listen to our song</button>
+        <audio id="bgMusic" src="elvis.mp3"></audio>
+    </div>
+
+    <script>
+        function playMusic() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.querySelector('.play-btn');
+            if (music.paused) {
+                music.play();
+                btn.innerText = "⏸ Pause Magic";
+            } else {
+                music.pause();
+                btn.innerText = "🎵 Play Music";
+            }
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            const size = Math.random() * 8 + 4 + 'px';
+            sparkle.style.width = size;
+            sparkle.style.height = size;
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = '100vh';
+            sparkle.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 4000);
+        }
+        setInterval(createSparkle, 150);
+    </script>
+</body>
+</html>
